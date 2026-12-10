@@ -44,15 +44,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  ON DUPLICATE KEY UPDATE ppm=VALUES(ppm), ph=VALUES(ph), suhu=VALUES(suhu), kelembapan=VALUES(kelembapan), catatan=VALUES(catatan)'
       );
       foreach ($baris as [$p, $ppm, $ph]) $ins->execute([$id, $tgl, $p, $ppm, $ph, $suhu, $rh, $cat !== '' ? $cat : null]);
-      $pdo->prepare('DELETE FROM predictions WHERE batch_id = ? AND tanggal_ukur = ?')->execute([$id, $tgl]);   // dihitung ulang oleh halaman
+      $pdo->prepare('DELETE FROM predictions WHERE batch_id = ? AND tanggal_ukur >= ?')->execute([$id, $tgl]);   // prediksi tanggal ini dan sesudahnya sudah basi (fitur kumulatif berubah); dihitung ulang oleh halaman
       $pdo->commit();
       pesan('Pengukuran ' . date('d/m/Y', strtotime($tgl)) . ' tersimpan untuk ' . count($baris) . ' paralon.');
     }
   } elseif ($aksi === 'hapus_tanggal') {
     $tgl = tanggal_valid($_POST['tanggal'] ?? '');
     if ($tgl) {
-      db()->prepare('DELETE FROM measurements WHERE batch_id = ? AND tanggal = ?')->execute([$id, $tgl]);
-      db()->prepare('DELETE FROM predictions WHERE batch_id = ? AND tanggal_ukur = ?')->execute([$id, $tgl]);
+      $pdo = db();
+      $pdo->beginTransaction();
+      $pdo->prepare('DELETE FROM measurements WHERE batch_id = ? AND tanggal = ?')->execute([$id, $tgl]);
+      $pdo->prepare('DELETE FROM predictions WHERE batch_id = ? AND tanggal_ukur >= ?')->execute([$id, $tgl]);   // prediksi tanggal ini dan sesudahnya sudah basi
+      $pdo->commit();
       pesan('Pengukuran tanggal tersebut dihapus.');
     }
   } elseif ($aksi === 'panen') {

@@ -21,7 +21,7 @@ $umur = (new DateTime($b['tanggal_tanam']))->diff(new DateTime($tgl))->days;
 $tglPanen = (new DateTime($b['tanggal_tanam']))->modify('+' . (int)round($pred) . ' days')->format('Y-m-d');
 
 db()->prepare(
-    'INSERT INTO predictions (batch_id, tanggal_ukur, umur, prediksi_umur_panen, prediksi_tanggal_panen) VALUES (?,?,?,?,?)
-     ON DUPLICATE KEY UPDATE umur=VALUES(umur), prediksi_umur_panen=VALUES(prediksi_umur_panen), prediksi_tanggal_panen=VALUES(prediksi_tanggal_panen)'
-)->execute([$b['id'], $tgl, $umur, round($pred, 2), $tglPanen]);
+    'INSERT INTO predictions (batch_id, tanggal_ukur, umur, prediksi_umur_panen, prediksi_tanggal_panen, versi_model) VALUES (?,?,?,?,?,?)
+     ON DUPLICATE KEY UPDATE umur=VALUES(umur), prediksi_umur_panen=VALUES(prediksi_umur_panen), prediksi_tanggal_panen=VALUES(prediksi_tanggal_panen), versi_model=VALUES(versi_model)'
+)->execute([$b['id'], $tgl, $umur, round($pred, 2), $tglPanen, VERSI_MODEL]);
 echo '{"ok":true}';

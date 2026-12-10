@@ -6,18 +6,31 @@ const DB_NAME = 'selada_hidroponik';
 const DB_USER = 'root';
 const DB_PASS = '';            // bawaan Laragon: kosong
 
+const MODE_DEBUG = true;          // true = tampilkan detail error (belajar/pengembangan). Ubah ke false bila dipublikasikan ke internet.
+const VERSI_MODEL = 'rf-ril-v1';  // dicatat pada tabel predictions; ubah bila model.js diganti
+
+ini_set('display_errors', MODE_DEBUG ? '1' : '0');
+
 date_default_timezone_set('Asia/Jakarta');
-session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
+$https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);   // Secure hanya saat HTTPS
 session_start();
 
 function db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
-        $pdo = new PDO('mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASS, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        try {
+            $pdo = new PDO('mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASS, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]);
+        } catch (PDOException $e) {
+            error_log('Koneksi database gagal: ' . $e->getMessage());
+            if (MODE_DEBUG) throw $e;                       // saat belajar: tampilkan detail error
+            http_response_code(500);
+            exit('Layanan sedang tidak tersedia. Silakan coba lagi nanti.');
+        }
     }
     return $pdo;
 }

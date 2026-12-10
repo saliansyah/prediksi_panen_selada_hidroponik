@@ -33,9 +33,9 @@ def prepare(path, verbose=False, uji=False):
     for k, (lo, hi) in BATAS.items():
         salah = ~df[k].between(lo, hi)
         log[k] = int(salah.sum()); df.loc[salah, k] = np.nan
-    df[BASIC] = df.groupby("plant")[BASIC].transform(lambda s: s.ffill().bfill())
-    df[BASIC] = df[BASIC].fillna(df[BASIC].median())
-    df["akhir"] = df.groupby("plant")["umur"].transform("max")
+    df[BASIC] = df.groupby("plant")[BASIC].ffill()                       # isi hanya dari hari sebelumnya (tanpa bfill: tidak memakai nilai hari berikutnya)
+    df["akhir"] = df.groupby("plant")["umur"].transform("max")          # umur panen dihitung sebelum baris kosong dibuang
+    df = df.dropna(subset=BASIC).copy()                                  # baris yang masih kosong (mis. di awal deret) dibuang
     g = df.groupby("plant")
     for k in BASIC:
         df[f"{k}_cum"] = g[k].transform(lambda s: s.expanding().mean())

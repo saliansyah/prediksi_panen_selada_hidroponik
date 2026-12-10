@@ -65,10 +65,15 @@
 
     // catat prediksi batch ke database bila belum ada untuk tanggal pengukuran terakhir
     if (D.tersimpan.indexOf(last.tanggal) < 0) {
+      var gagal = function () {
+        $('hasil').insertAdjacentHTML('beforeend', '<p class="flash err">Perkiraan ini belum tersimpan ke riwayat prediksi. Muat ulang halaman untuk mencoba lagi.</p>');
+      };
       fetch('simpan_prediksi.php', { method: 'POST', credentials: 'same-origin',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ csrf: D.csrf, batch_id: D.batch_id, tanggal_ukur: last.tanggal,
-                                    prediksi_umur_panen: last.total.toFixed(2) }) }).catch(function () {});
+                                    prediksi_umur_panen: last.total.toFixed(2) }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || j.ok !== true) gagal(); }); })
+        .catch(gagal);
     }
 
     if (typeof Chart !== 'undefined' && h.length > 1) {

@@ -65,7 +65,7 @@ $nama  = $masuk ? (string)($_SESSION['nama'] ?? '') : '';
           <?php if ($masuk): ?>
             <a class="btn besar" href="dashboard.php">Buka dashboard</a>
           <?php else: ?>
-            <a class="btn besar" href="register.php">Mulai gratis</a>
+            <a class="btn besar" href="register.php">Daftar</a>
             <a class="btn besar alt" href="login.php">Saya sudah punya akun</a>
           <?php endif; ?>
         </div>

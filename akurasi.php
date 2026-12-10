@@ -46,12 +46,13 @@ $mae = $n ? $sAbs / $n : 0.0; $rmse = $n ? sqrt($sKuad / $n) : 0.0; $r2 = $sTot 
 <p class="muted">Halaman ini menunjukkan seberapa tepat model memperkirakan <b>sisa hari menuju panen</b>, berikut data dan cara menghitungnya. Angka dihitung dari data penelitian yang dipakai melatih model (<?= e(fmt($m['n_baris'], 0)) ?> baris pengukuran, <?= (int)$m['n_tanaman'] ?> tanaman), dengan pengujian pada data yang <b>tidak</b> dipakai melatih model.</p>
 
 <div class="stats">
-  <div class="stat"><b><?= e(fmt($g['rf']['MAE'])) ?> hari</b><span>Rata-rata meleset (MAE)</span><small>Selisih rata-rata antara perkiraan dan sisa hari sebenarnya.</small></div>
+  <div class="stat"><b><?= e(fmt($g['rf']['MAE'])) ?> hari</b><span>Rata-rata meleset (MAE), GroupKFold</span><small>Selisih rata-rata antara perkiraan dan sisa hari sebenarnya.</small></div>
+  <div class="stat"><b><?= e(fmt($k['rf']['MAE'])) ?> hari</b><span>Rata-rata meleset, uji kronologis</span><small>Untuk batch yang ditanam pada periode berikutnya (<?= (int)$k['n_uji_kelompok'] ?> tanggal tanam uji); lebih mirip pemakaian nyata.</small></div>
   <div class="stat"><b><?= e(pct($tol['gkf']['2'], 0)) ?></b><span>Meleset 2 hari atau kurang</span><small>Porsi perkiraan yang selisihnya paling banyak 2 hari.</small></div>
   <div class="stat"><b><?= e(fmt($per['gkf']['p80'], 1)) ?> hari</b><span>Batas selisih 80% perkiraan</span><small>Delapan dari sepuluh perkiraan meleset tidak lebih dari ini.</small></div>
   <div class="stat"><b><?= e(fmt($g['rf']['R2'], 3)) ?></b><span>R²</span><small>Makin mendekati 1, perkiraan makin mengikuti pola sebenarnya.</small></div>
 </div>
-<p class="muted small">Keempat angka di atas berasal dari pengujian GroupKFold (batch yang belum pernah dilihat model, dalam periode data yang sama).</p>
+<p class="muted small">Angka MAE kronologis dihitung pada batch yang ditanam pada periode berikutnya. Empat angka lainnya berasal dari pengujian GroupKFold (batch yang belum pernah dilihat model, dalam periode data yang sama). Angka kronologis lebih mirip pemakaian nyata, tetapi diuji pada lebih sedikit tanaman sehingga kurang stabil.</p>
 
 <div class="callout warn">
   <b>Penting: untuk periode tanam yang berbeda, selisihnya bisa jauh lebih besar.</b>
