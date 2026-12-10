@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Aplikasi Prediksi Panen Selada Hidroponik (PHP + MySQL, Laragon)
 
 ## 1. Pasang
@@ -57,3 +58,6 @@ cd ..\assets
 python ..\alat\buat_data_akurasi.py ..\alat\data\DatasetPenelitianRIl_revisi2.csv - model.js ..\alat\data\data_pengujianRIILL_revisi2.xlsx
 ```
 Setelah mengganti model: Ctrl+F5 di peramban, dan `DELETE FROM predictions;` bila ingin prediksi lama dihitung ulang. Langkah pemasangan di Windows ada di `PANDUAN_INSTALL_WINDOWS.md`.
+=======
+# prediksi_panen_selada_hidroponik
+>>>>>>> d31db849f24a41ce6dbceaff23297b62c9f7653e
