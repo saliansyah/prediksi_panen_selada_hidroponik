@@ -42,7 +42,7 @@ $nama  = $masuk ? (string)($_SESSION['nama'] ?? '') : '';
           <div class="profil-menu">
             <p class="profil-nama"><span class="muted small">Sudah masuk sebagai</span><b><?= e($nama) ?></b></p>
             <a href="dashboard.php">Dashboard</a>
-            <a href="akurasi.php">Akurasi model</a>
+            <a href="akurasi.php">Evaluasi model</a>
             <form method="post" action="logout.php">
               <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
               <button class="menu-keluar">Keluar</button>
@@ -65,7 +65,7 @@ $nama  = $masuk ? (string)($_SESSION['nama'] ?? '') : '';
           <?php if ($masuk): ?>
             <a class="btn besar" href="dashboard.php">Buka dashboard</a>
           <?php else: ?>
-            <a class="btn besar" href="register.php">Daftar</a>
+            <a class="btn besar" href="register.php">Mulai gratis</a>
             <a class="btn besar alt" href="login.php">Saya sudah punya akun</a>
           <?php endif; ?>
         </div>

@@ -110,10 +110,10 @@ $data = [
 ];
 $umurSekarang = (new DateTime($b['tanggal_tanam']))->diff(new DateTime($b['tanggal_panen'] ?: $hariIni))->days;
 
-kepala($b['nama']); ?>
-<p><a href="dashboard.php">← Semua batch</a></p>
+kepala($b['nama'], true, 'batches'); ?>
+<p><a href="batches.php">← Data Batch</a></p>
 <h1><?= e($b['nama']) ?></h1>
-<p class="muted">Ditanam <?= e(date('d/m/Y', strtotime($b['tanggal_tanam']))) ?> · <?= $nPar ?> paralon · umur <?= (int)$umurSekarang ?> hari
+<p class="muted">Ditanam <?= e(date('d/m/Y', strtotime($b['tanggal_tanam']))) ?> · <?= $nPar ?> paralon<?= (int)$b['jumlah_tanaman'] > 0 ? ' · ' . (int)$b['jumlah_tanaman'] . ' tanaman' : '' ?> · umur <?= (int)$umurSekarang ?> hari
   · <span class="badge <?= $b['tanggal_panen'] ? 'done' : 'run' ?>"><?= $b['tanggal_panen'] ? 'Sudah panen ' . e(date('d/m/Y', strtotime($b['tanggal_panen']))) : 'Berjalan' ?></span></p>
 
 <div class="grid2">
